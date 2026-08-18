@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-08-18T14:05:02.339Z",
+  "projectRoot": "/mnt/shared_space/dev/tools/cold_mailing",
+  "structure": {
+    "hasPackageJson": false,
+    "hasTsConfig": false,
+    "hasClaudeConfig": true,
+    "hasClaudeFlow": true
+  },
+  "scannedAt": 1787061902339
+}

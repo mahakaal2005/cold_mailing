@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phase 1 Wireframes — Remote Jobs Dashboard</title>
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --line: #7a7a7a;
+    --line-light: #bdbdbd;
+    --fill: #eeeeee;
+    --fill-2: #e2e2e2;
+    --bg: #ffffff;
+    --page-bg: #f4f4f4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--page-bg);
+  }
+  .note {
+    font-size: 11px;
+    color: var(--line);
+    font-style: italic;
+  }
+  header.top {
+    padding: 14px 24px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--bg);
+  }
+  header.top h1 { margin: 0 0 2px; font-size: 18px; }
+  header.top p { margin: 0; font-size: 12px; color: var(--line); }
+
+  .screen {
+    max-width: 1180px;
+    margin: 28px auto;
+    background: var(--bg);
+    border: 2px solid var(--ink);
+  }
+  .screen h2.label {
+    margin: 0;
+    padding: 6px 12px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .app {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    min-height: 560px;
+  }
+  nav.side {
+    border-right: 1px dashed var(--line-light);
+    padding: 16px 0;
+  }
+  nav.side .item {
+    padding: 10px 18px;
+    font-size: 13px;
+    border-left: 3px solid transparent;
+  }
+  nav.side .item.active {
+    border-left: 3px solid var(--ink);
+    background: var(--fill);
+    font-weight: 600;
+  }
+  main.content { padding: 18px 22px; }
+
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .between { justify-content: space-between; }
+
+  .box {
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .filterbar {
+    border: 1px solid var(--line);
+    background: var(--fill);
+    padding: 10px 12px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  input.field, select.field {
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 6px 8px;
+    font-size: 12px;
+    color: var(--ink);
+    min-width: 120px;
+  }
+  .btn {
+    border: 1px solid var(--ink);
+    background: #fff;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: default;
+  }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.disabled { color: var(--line); border-color: var(--line-light); }
+  .pill {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 10px;
+    background: var(--fill);
+  }
+
+  table.postings { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.postings th {
+    text-align: left;
+    border-bottom: 2px solid var(--ink);
+    padding: 8px 6px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: var(--line);
+  }
+  table.postings td {
+    border-bottom: 1px solid var(--line-light);
+    padding: 9px 6px;
+    vertical-align: top;
+  }
+  .checkbox {
+    width: 13px; height: 13px;
+    border: 1px solid var(--ink);
+    display: inline-block;
+  }
+  .title-cell strong { display: block; font-size: 13px; }
+  .title-cell span.company { color: var(--line); font-size: 11px; }
+  .tagset { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .toggle {
+    display: inline-flex;
+    border: 1px solid var(--ink);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 10px;
+  }
+  .toggle span { padding: 3px 8px; }
+  .toggle span.on { background: var(--ink); color: #fff; }
+  .status-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border: 1px solid var(--line);
+    display: inline-block;
+  }
+  .status-new { background: var(--fill); }
+  .status-applied { background: var(--fill-2); font-weight: 600; }
+  .status-emailed { background: #d8d8d8; }
+  .no-email { color: #a33; font-size: 10px; }
+
+  .cap-bar {
+    border: 1px solid var(--line);
+    background: var(--fill);
+    padding: 8px 12px;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .cap-track {
+    width: 160px; height: 8px;
+    border: 1px solid var(--ink);
+    background: #fff;
+    position: relative;
+  }
+  .cap-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 62%;
+    background: var(--ink);
+  }
+
+  .modal-wrap { padding: 24px; background: var(--fill); }
+  .modal {
+    max-width: 420px;
+    margin: 0 auto;
+    background: #fff;
+    border: 2px solid var(--ink);
+    padding: 16px 18px;
+    font-size: 12px;
+  }
+  .modal h3 { margin: 0 0 10px; font-size: 14px; }
+  .modal .line { padding: 6px 0; border-bottom: 1px dashed var(--line-light); }
+
+  .flowgrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .flowstep {
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 10px;
+    font-size: 11px;
+    position: relative;
+  }
+  .flowstep .n {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 6px;
+  }
+  .flowstep .arrow {
+    position: absolute; right: -14px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px; color: var(--line);
+  }
+
+  footer.legend {
+    max-width: 1180px;
+    margin: 0 auto 40px;
+    font-size: 11px;
+    color: var(--line);
+    padding: 0 4px;
+  }
+  footer.legend ul { margin: 6px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Remote Jobs Dashboard — Phase 1 Wireframes</h1>
+  <p>Lo-fi structure only — no visual design pass yet. Reflects docs/superpowers/specs/2026-08-18-remote-jobs-dashboard-design.md</p>
+</header>
+
+<!-- SCREEN 1: Postings dashboard -->
+<div class="screen">
+  <h2 class="label">Screen 1 — Postings Dashboard (features/postings)</h2>
+  <div class="app">
+    <nav class="side">
+      <div class="item active">Postings</div>
+      <div class="item">Companies</div>
+      <div class="item">Email</div>
+      <div class="item">Settings</div>
+    </nav>
+    <main class="content">
+
+      <div class="filterbar">
+        <input class="field" placeholder="Search title / keyword" style="min-width:220px">
+        <select class="field"><option>Tag: any</option></select>
+        <select class="field"><option>Stack: any</option></select>
+        <select class="field"><option>Type: internship / full-time / contract</option></select>
+        <select class="field"><option>Source: any</option></select>
+        <button class="btn disabled">Match to resume (later phase)</button>
+        <span class="pill">1,842 postings</span>
+      </div>
+
+      <div class="row between" style="margin-bottom:8px;">
+        <div class="row">
+          <span class="checkbox"></span>
+          <span class="note">select all (filtered)</span>
+        </div>
+        <div class="row">
+          <span class="note">14 selected</span>
+          <button class="btn primary">Cold email selected (14)</button>
+          <button class="btn">Cold email all filtered (1,842)</button>
+        </div>
+      </div>
+
+      <table class="postings">
+        <thead>
+          <tr>
+            <th style="width:22px"></th>
+            <th>Posting</th>
+            <th>Source</th>
+            <th>Posted</th>
+            <th>Applied</th>
+            <th>Status</th>
+            <th>Email</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="checkbox"></span></td>
+            <td class="title-cell">
+              <strong>Android Engineer Intern</strong>
+              <span class="company">Acme Robotics — acme.com</span>
+              <div class="tagset"><span class="pill">android</span><span class="pill">kotlin</span><span class="pill">remote</span></div>
+            </td>
+            <td>weworkremotely <span class="note">(feed)</span></td>
+            <td>2d ago</td>
+            <td><span class="toggle"><span class="off">off</span><span class="on">on</span></span></td>
+            <td><span class="status-badge status-applied">applied</span></td>
+            <td>verified@acme.com</td>
+            <td><button class="btn">open ↗</button></td>
+          </tr>
+          <tr>
+            <td><span class="checkbox"></span></td>
+            <td class="title-cell">
+              <strong>Backend Engineer, Payments</strong>
+              <span class="company">Acme Robotics — acme.com</span>
+              <div class="tagset"><span class="pill">node</span><span class="pill">postgres</span></div>
+            </td>
+            <td>weworkremotely <span class="note">(feed)</span></td>
+            <td>2d ago</td>
+            <td><span class="toggle"><span class="off">off</span><span class="on">on</span></span></td>
+            <td><span class="status-badge status-new">new</span></td>
+            <td>verified@acme.com</td>
+            <td><button class="btn">open ↗</button></td>
+          </tr>
+          <tr>
+            <td><span class="checkbox"></span></td>
+            <td class="title-cell">
+              <strong>Frontend Intern (React)</strong>
+              <span class="company">Nimbus Data — nimbusdata.io</span>
+              <div class="tagset"><span class="pill">react</span><span class="pill">typescript</span></div>
+            </td>
+            <td>remoteok <span class="note">(feed)</span></td>
+            <td>5h ago</td>
+            <td><span class="toggle"><span class="off">off</span><span class="on">on</span></span> <span class="note" style="margin-left:4px">(unset)</span></td>
+            <td><span class="status-badge status-new">new</span></td>
+            <td class="no-email">no email resolved</td>
+            <td><button class="btn">open ↗</button></td>
+          </tr>
+          <tr>
+            <td><span class="checkbox"></span></td>
+            <td class="title-cell">
+              <strong>ML Engineer, Contract</strong>
+              <span class="company">Pangea Labs — pangealabs.ai</span>
+              <div class="tagset"><span class="pill">python</span><span class="pill">ml</span><span class="pill">contract</span></div>
+            </td>
+            <td>pangian <span class="note">(firecrawl)</span></td>
+            <td>1d ago</td>
+            <td><span class="toggle"><span class="off">off</span><span class="on">on</span></span></td>
+            <td><span class="status-badge status-emailed">emailed</span></td>
+            <td>guessed: careers@pangealabs.ai</td>
+            <td><button class="btn">open ↗</button></td>
+          </tr>
+          <tr>
+            <td><span class="checkbox"></span></td>
+            <td class="title-cell">
+              <strong>iOS Developer Intern</strong>
+              <span class="company">Vertex Health — vertexhealth.com</span>
+              <div class="tagset"><span class="pill">ios</span><span class="pill">swift</span></div>
+            </td>
+            <td>internshala</td>
+            <td>3d ago</td>
+            <td><span class="toggle"><span class="off">off</span><span class="on">on</span></span></td>
+            <td><span class="status-badge status-new">new</span></td>
+            <td>verified@vertexhealth.com</td>
+            <td><button class="btn">open ↗</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cap-bar">
+        <span>Daily cold-email cap: <strong>28 / 45</strong> sent today</span>
+        <div class="cap-track"><div class="cap-fill"></div></div>
+        <span class="note">resets at 00:00 · jitter applied between sends</span>
+      </div>
+
+    </main>
+  </div>
+</div>
+<footer class="legend">
+  Screen 1 notes:
+  <ul>
+    <li>Row-level "Applied" toggle is manual — set after using the company's own posting/apply link, never automated.</li>
+    <li>Postings with no resolved company email are still fully visible/trackable, just excluded from bulk send (see "no email resolved").</li>
+    <li>"Cold email selected" vs. "Cold email all filtered" both respect the same daily cap bar at the bottom.</li>
+    <li>Two rows can belong to the same company (Acme Robotics) with independent status — posting-level pipeline, not company-level.</li>
+  </ul>
+</footer>
+
+<!-- SCREEN 2: Bulk send confirm modal -->
+<div class="screen">
+  <h2 class="label">Screen 2 — Bulk Cold Email Confirmation (modal over Screen 1)</h2>
+  <div class="modal-wrap">
+    <div class="modal">
+      <h3>Cold email 14 postings?</h3>
+      <div class="line">Recipients resolved: <strong>11 / 14</strong> (3 have no email — excluded)</div>
+      <div class="line">Daily cap remaining today: <strong>17</strong> (45 − 28 sent)</div>
+      <div class="line" style="color:#a33">Only 11 will send now; 3 unresolved postings are skipped, not queued.</div>
+      <div class="line">Sequence: <em>Step 1 — Initial outreach</em> (from Email settings)</div>
+      <div class="row" style="margin-top:14px; justify-content:flex-end; gap:8px;">
+        <button class="btn">Cancel</button>
+        <button class="btn">Dry run</button>
+        <button class="btn primary">Send 11 now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: Discovery / source status -->
+<div class="screen">
+  <h2 class="label">Screen 3 — Discovery Source Status (features/discovery)</h2>
+  <div class="app">
+    <nav class="side">
+      <div class="item">Postings</div>
+      <div class="item">Companies</div>
+      <div class="item">Email</div>
+      <div class="item">Settings</div>
+      <div class="item active">Discovery ⚙</div>
+    </nav>
+    <main class="content">
+      <div class="row between" style="margin-bottom:12px;">
+        <strong style="font-size:13px;">Adapters (28 active)</strong>
+        <div class="row">
+          <span class="note">background refresh every 4h</span>
+          <button class="btn primary">Run discovery now</button>
+        </div>
+      </div>
+      <table class="postings">
+        <thead>
+          <tr><th>Adapter</th><th>Type</th><th>Last run</th><th>Result</th><th>Cache</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>weworkremotely</td><td>feed</td><td>12m ago</td><td>140 postings</td><td>—</td></tr>
+          <tr><td>remoteok</td><td>feed</td><td>12m ago</td><td>98 postings</td><td>—</td></tr>
+          <tr><td>wellfound</td><td>firecrawl</td><td>2h ago</td><td>61 postings</td><td>cached, TTL 4h left</td></tr>
+          <tr><td>pangian</td><td>firecrawl</td><td>2h ago</td><td>19 postings</td><td>cached, TTL 4h left</td></tr>
+          <tr><td>remotehabits</td><td>firecrawl</td><td>—</td><td><span style="color:#a33">failed — site unreachable</span></td><td>serving last cache (9h old)</td></tr>
+          <tr><td>internshala</td><td>native</td><td>12m ago</td><td>212 postings</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="row" style="margin-top:12px; gap:20px;">
+        <span class="note">Firecrawl credits used this week: 340 / 20,000</span>
+      </div>
+    </main>
+  </div>
+</div>
+<footer class="legend">
+  Screen 3 notes:
+  <ul>
+    <li>Per-adapter failures (see remotehabits) don't block the rest — last cached result is served with an age indicator.</li>
+    <li>This screen exists mainly to make the "1,842 postings" number on Screen 1 trustworthy/debuggable.</li>
+  </ul>
+</footer>
+
+<!-- SCREEN 4: apply -> email lifecycle strip -->
+<div class="screen">
+  <h2 class="label">Screen 4 — Posting Lifecycle (conceptual, not a page)</h2>
+  <div style="padding:20px;">
+    <div class="flowgrid">
+      <div class="flowstep"><div class="n">1</div><strong>new</strong><br>surfaced by discovery, deduped, company email resolved in background<span class="arrow">→</span></div>
+      <div class="flowstep"><div class="n">2</div><strong>applied</strong> (manual)<br>user clicks "open ↗" to the company's own apply form, then flips the toggle<span class="arrow">→</span></div>
+      <div class="flowstep"><div class="n">3</div><strong>emailed</strong><br>via row action or bulk "cold email all/selected", subject to daily cap<span class="arrow">→</span></div>
+      <div class="flowstep"><div class="n">4</div><strong>replied / rejected</strong><br>terminal — stops follow-up sequence</div>
+    </div>
+    <p class="note" style="margin-top:14px;">Applied does not gate emailed — a posting can be emailed with or without ever being marked applied.</p>
+  </div>
+</div>
+
+</body>
+</html>

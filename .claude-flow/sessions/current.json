@@ -1,0 +1,12 @@
+{
+  "id": "session-1787049474692",
+  "startedAt": "2026-08-18T10:37:54.692Z",
+  "cwd": "/mnt/shared_space/dev/tools/cold_mailing",
+  "context": {},
+  "metrics": {
+    "edits": 12,
+    "commands": 0,
+    "tasks": 0,
+    "errors": 0
+  }
+}

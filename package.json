@@ -1,0 +1,16 @@
+{
+  "name": "android-internship-mailer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cold email outreach system for Android developer internship applications",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build": "npm run build --workspace frontend",
+    "start": "bash start.sh"
+  }
+}

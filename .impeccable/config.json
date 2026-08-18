@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "docs/wireframes-phase1.html"
+        ],
+        "createdAt": "2026-08-18T12:06:11.314Z",
+        "reason": "intentional lo-fi wireframe deliverable, not a polished UI — nav active-state border is a structural wireframe convention"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/wireframes-phase1.html"
+        ],
+        "createdAt": "2026-08-18T12:06:11.344Z",
+        "reason": "intentional lo-fi wireframe deliverable, not a polished UI — flat type scale is standard for structural wireframes"
+      }
+    ]
+  }
+}
