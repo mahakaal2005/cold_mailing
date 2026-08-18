@@ -22,13 +22,14 @@ const DEFAULT_SETTINGS = {
     tavilyKey: '',
     hunterKey: '',
     kickboxKey: '',
+    firecrawlApiKey: '',
     remoteOnly: true,
     maxResults: 30
   },
   sending: {
     delayMs: 15000,
     dryRun: true,
-    dailyCap: 40
+    dailyCap: 45
   },
   ai: {
     enabled: false,
