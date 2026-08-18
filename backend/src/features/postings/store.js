@@ -45,12 +45,13 @@ function upsert(posting) {
     Object.assign(existing, rest);
     return existing;
   }
+  const { id, status, discoveredAt, lastEmailAt, ...rest } = posting;
   const created = {
     id: randomUUID(),
     status: 'new',
     discoveredAt: new Date().toISOString(),
     lastEmailAt: null,
-    ...posting
+    ...rest
   };
   data.postings.push(created);
   return created;
