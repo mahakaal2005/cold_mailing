@@ -1,4 +1,4 @@
-const { isAndroidish, isInternish } = require('./util');
+const { isAndroidish, isInternish } = require('../../../../research/util');
 
 async function searchRemotive(query, { maxResults = 40 } = {}) {
   const terms = ['android developer', 'android intern', 'android', 'mobile developer', 'kotlin'];

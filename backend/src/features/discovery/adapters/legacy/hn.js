@@ -1,4 +1,4 @@
-const { deriveDomainFromUrl } = require('./util');
+const { deriveDomainFromUrl } = require('../../../../research/util');
 
 const DAYS = 75;
 

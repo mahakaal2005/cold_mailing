@@ -1,9 +1,9 @@
-const { searchRemotive } = require('./remotive');
+const { searchRemotive } = require('../features/discovery/adapters/legacy/remotive');
 const { searchArbeitnow } = require('./arbeitnow');
 const { searchSerpApi } = require('./serpapi');
 const { searchTavily } = require('./tavily');
 const { searchReddit } = require('./reddit');
-const { searchHackerNews } = require('./hn');
+const { searchHackerNews } = require('../features/discovery/adapters/legacy/hn');
 const { searchHimalayas, searchRemoteOk, searchJobicy } = require('./freeboards');
 const { searchInternshala } = require('./internshala');
 const { enrichWithAts } = require('./ats');
