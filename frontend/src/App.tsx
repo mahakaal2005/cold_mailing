@@ -8,12 +8,14 @@ import Companies from './pages/Companies';
 import Discovery from './pages/Discovery';
 import EmailPage from './pages/Email';
 import Settings from './pages/Settings';
+import PostingsDashboard from './features/postings/Dashboard';
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: 'D' },
   { to: '/companies', label: 'Companies', icon: 'C' },
   { to: '/discovery', label: 'Discovery', icon: 'R' },
   { to: '/email', label: 'Email Campaign', icon: 'E' },
+  { to: '/dashboard', label: 'Postings', icon: 'P' },
   { to: '/settings', label: 'Settings', icon: 'S' }
 ];
 
@@ -68,6 +70,7 @@ export default function App() {
               <Route path="/companies" element={<Companies />} />
               <Route path="/discovery" element={<Discovery />} />
               <Route path="/email" element={<EmailPage />} />
+              <Route path="/dashboard" element={<PostingsDashboard />} />
               <Route path="/settings" element={<Settings />} />
             </Routes>
           </div>
