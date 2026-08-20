@@ -15,6 +15,10 @@ function load() {
 
 function findByDomain(domain) {
   const d = (domain || '').toLowerCase();
+  // An empty domain means "unresolved", not "same company as every other
+  // unresolved one" — never merge on it, or unrelated companies collapse
+  // into a single shared record.
+  if (!d) return null;
   return store.getData().companies.find((c) => c.domain === d) || null;
 }
 

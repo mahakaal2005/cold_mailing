@@ -4,7 +4,7 @@ const { randomUUID } = require('crypto');
 const postingsStore = require('../postings/store');
 const companiesStore = require('../companies/store');
 const { getDb, load } = require('../../store');
-const { buildTransport, sanitizeEmail, renderTemplate } = require('../../mailer');
+const { buildTransport, sanitizeEmail, renderTemplate, sentTodayCount: legacySentTodayCount } = require('../../mailer');
 // Required at module top-level (not lazily inside the handler): the route
 // test mocks './sendBulk' by monkeypatching Module.prototype.require only
 // around the `require('./routes')` call, then restoring it immediately
@@ -13,9 +13,13 @@ const { buildTransport, sanitizeEmail, renderTemplate } = require('../../mailer'
 // real sendBulk module instead of the mock.
 const { bulkSend } = require('./sendBulk');
 
+// Shares the daily cap budget with the legacy /api/emails/send flow
+// (backend/src/mailer.js's own sentTodayCount, over db.emailLog) — otherwise
+// the two independently-mounted send paths each get their own full cap and
+// combined sends can exceed the configured daily limit.
 function sentTodayCount() {
   const today = new Date().toISOString().slice(0, 10);
-  let n = 0;
+  let n = legacySentTodayCount();
   for (const p of postingsStore.list()) {
     if (p.status === 'emailed' && p.lastEmailAt && p.lastEmailAt.slice(0, 10) === today) n++;
   }

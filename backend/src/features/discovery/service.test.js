@@ -51,3 +51,21 @@ test('deduplicates postings surfaced by two adapters before ingesting', async ()
     assert.equal(postingsStore.list().length, 1);
   });
 });
+
+test('rejects a second overlapping run instead of racing store reloads', async () => {
+  await withTempDataDir(async ({ postingsStore, service }) => {
+    postingsStore.load();
+    let resolveFetch;
+    const slowAdapter = {
+      id: 'slow',
+      fetchPostings: () => new Promise((resolve) => { resolveFetch = resolve; })
+    };
+    const firstRun = service.runDiscovery({ adapters: [slowAdapter], settings: {} });
+    await assert.rejects(
+      () => service.runDiscovery({ adapters: [slowAdapter], settings: {} }),
+      /already in progress/
+    );
+    resolveFetch([]);
+    await firstRun;
+  });
+});

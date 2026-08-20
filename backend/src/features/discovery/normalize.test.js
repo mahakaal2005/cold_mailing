@@ -20,3 +20,11 @@ test('lowercases and trims tags/stack', () => {
 test('deriveDomainFromUrl returns empty string for an invalid URL', () => {
   assert.equal(deriveDomainFromUrl('not a url'), '');
 });
+
+test('blanks the domain when it resolves to the job board itself, not the employer', () => {
+  const p = normalizePosting(
+    { companyName: 'Acme', title: 'Android Intern', applyUrl: 'https://weworkremotely.com/listings/acme-android-intern' },
+    'weworkremotely'
+  );
+  assert.equal(p.domain, '');
+});

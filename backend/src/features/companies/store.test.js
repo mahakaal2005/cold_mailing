@@ -37,6 +37,16 @@ test('setEmails stamps emailResolvedAt', () => {
   });
 });
 
+test('upsert with an empty domain never merges into another empty-domain company', () => {
+  withTempDataDir((store) => {
+    store.load();
+    const a = store.upsert({ name: 'Alpha Inc', domain: '' });
+    const b = store.upsert({ name: 'Beta LLC', domain: '' });
+    assert.notEqual(a.id, b.id);
+    assert.equal(store.findByDomain(''), null);
+  });
+});
+
 test('getById returns the company or null', () => {
   withTempDataDir((store) => {
     store.load();

@@ -1,3 +1,5 @@
+const { JOB_BOARD_DOMAINS } = require('../../research/util');
+
 function deriveDomainFromUrl(url) {
   try {
     return new URL(url).hostname.replace(/^www\./, '').toLowerCase();
@@ -11,7 +13,11 @@ function normalizeTag(s) {
 }
 
 function normalizePosting(raw, source) {
-  const domain = (raw.domain || deriveDomainFromUrl(raw.applyUrl || raw.listingUrl || raw.website || '')).toLowerCase();
+  let domain = (raw.domain || deriveDomainFromUrl(raw.applyUrl || raw.listingUrl || raw.website || '')).toLowerCase();
+  // A derived domain that's actually the job board's own host (e.g. a WWR listing
+  // URL) is not the employer's domain — treat it as unresolved rather than
+  // attributing every posting from that source to the job board itself.
+  if (JOB_BOARD_DOMAINS.has(domain)) domain = '';
   const companyName = raw.companyName || raw.company || 'Unknown';
   const title = raw.title || 'Untitled role';
   const dedupeKey = `${domain || companyName.toLowerCase().trim()}::${title.toLowerCase().trim()}`;

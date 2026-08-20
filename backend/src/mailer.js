@@ -278,4 +278,4 @@ function pushHistory(company, from, to) {
   if (company.history.length > 200) company.history = company.history.slice(-200);
 }
 
-module.exports = { renderTemplate, buildTransport, sendBatch, sanitizeEmail };
+module.exports = { renderTemplate, buildTransport, sendBatch, sanitizeEmail, sentTodayCount };
