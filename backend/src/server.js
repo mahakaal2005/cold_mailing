@@ -6,8 +6,14 @@ const researchRouter = require('./routes/research');
 const settingsRouter = require('./routes/settings');
 const resumeRouter = require('./routes/resume');
 const emailsRouter = require('./routes/emails');
+const postingsRouter = require('./features/postings/routes');
+const discoveryRouter = require('./features/discovery/routes');
+const emailBulkRouter = require('./features/email/routes');
 
 load();
+require('./features/postings/store').load();
+require('./features/companies/store').load();
+require('./features/discovery/cache').load();
 
 // Recover from a previously interrupted batch on boot.
 (function recover() {
@@ -62,6 +68,9 @@ app.use('/api/research', researchRouter);
 app.use('/api/settings', settingsRouter);
 app.use('/api/resume', resumeRouter);
 app.use('/api/emails', emailsRouter);
+app.use('/api/postings', postingsRouter);
+app.use('/api/discovery', discoveryRouter);
+app.use('/api/email', emailBulkRouter);
 
 app.use((err, req, res, next) => {
   const status = err.status || err.statusCode || (err.type === 'entity.parse.failed' ? 400 : 500);
