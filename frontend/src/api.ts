@@ -21,7 +21,7 @@ function emitUnauthorized() {
   window.dispatchEvent(new Event('intrn-auth-required'));
 }
 
-async function request<T>(path: string, options: RequestInit = {}, timeoutMs = 120000): Promise<T> {
+export async function request<T>(path: string, options: RequestInit = {}, timeoutMs = 120000): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const headers: Record<string, string> = { ...(options.headers as Record<string, string>) };
